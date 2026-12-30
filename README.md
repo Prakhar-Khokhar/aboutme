@@ -1,10 +1,44 @@
 # Prakhar Khokhar
 
-**Student developer · Linux & open source · desktop systems**
+**Student developer · Linux & open source · desktop & Android systems**
 
-I like understanding how software behaves under the hood, especially when it meets real hardware and real users. That curiosity usually turns into a project, a bug investigation, a small upstream fix, or a rather ambitious side quest. My main interests are Linux, desktop software, systems programming, and making technology work better on everyday hardware.
+I like understanding how software behaves under the hood, especially when it meets real hardware and real users. That curiosity usually turns into a project, a bug investigation, a small upstream fix, or a rather ambitious side quest. My main interests are Linux, desktop software, Android platform development, systems programming, and making technology work better on everyday hardware.
 
 I'm currently balancing JEE preparation with open-source development and learning programming. This page is a snapshot of what I'm building, investigating, and learning—not a claim that every project or patch is finished.
+
+## Android systems & firmware engineering
+
+Device-specific projects on my Tecno Pova 6 Neo 5G (KL8, MediaTek MT6835). These are personal, AI-assisted development and research projects tested on my own hardware, not official vendor releases.
+
+### HyperOS 4.0 — cross-vendor ROM port
+
+**Running on-device · camera fixed · three known functional issues**
+
+Ported Xiaomi HyperOS 4.0 from a Xiaomi 17T donor to the KL8, including a Rust-modded HyperOS launcher. The current build reports Android 17 and HyperOS 4.0.2.0 (4.0.2.0.XPTINXM.D02). The camera now works, and the overall experience has been smooth in my testing.
+
+Known remaining issues: face unlock, fingerprint authentication, and NFC. This is an ongoing port, not a production-ready release.
+
+### HiOS 16.3 — stock-like ROM port
+
+**Near-stock stability in personal testing**
+
+Ported HiOS 16.3 from the Tecno Spark 50 5G (KN8) to the KL8. The donor integration has been particularly successful: I have not encountered functional bugs in my testing, and the system feels close to the original stock firmware. Play Integrity remains a separate limitation. This is a testing result, not a guarantee of universal compatibility.
+
+### KL8 custom recovery
+
+**Built and tested on physical hardware**
+
+Developed and tested a device-specific custom recovery for the KL8, working with recovery device-tree resources and firmware compatibility. The recovery and custom kernel were also restored and tested following the firmware recovery incident described below.
+
+### Low-level firmware recovery — case study
+
+**Device restored · AI-assisted investigation**
+
+During HiOS port testing, a bootloader-locking incident left my modified device unable to boot normally, with ordinary ADB and Fastboot access unavailable. Over roughly two days, I worked with an AI coding agent to investigate the failure using low-level MediaTek USB diagnostics and firmware analysis.
+
+The investigation involved multiple layers of the boot chain, storage layout, Android Verified Boot, and encrypted userdata. Stock Android was restored, and the HiOS port, custom recovery, and custom kernel were subsequently reinstated and tested. The work was specific to my device, built on existing research, and is not a claim of a newly discovered vulnerability or a universal recovery method.
+
+The public account focuses on the diagnostic reasoning, validation, and lessons learned rather than publishing security-sensitive implementation details.
 
 ## What I'm working on
 
@@ -71,7 +105,7 @@ I tend to investigate questions that catch my attention, especially when the ans
 - **Linux on real hardware:** desktop distributions, UEFI boot flows, bootloaders, filesystems, and kernel / graphics-driver behaviour across Intel integrated graphics generations.
 - **Qt and desktop internals:** GUI responsiveness, asynchronous jobs, thread and object lifecycles, archive handling, and regression testing in KDE Frameworks.
 - **Performance on constrained devices:** tried lightweight BitNet inference on an older Pentium 3825U system and ran into CPU instruction-support limits; also explored what can realistically run with limited RAM, storage, or power.
-- **Android and custom software:** device-specific ROM / AOSP feasibility, hardware capabilities, and the practical barriers between an interesting idea and a working port.
+- **Android and custom software:** donor-device compatibility, firmware integration, boot-chain diagnostics, and recovery development (see the Android systems projects above).
 - **Minecraft infrastructure:** cross-play, server implementations, plugins, networking, and running a useful server without dedicated server hardware.
 
 These are investigations and experiments, not all polished or completed projects. I try to keep that distinction clear.
@@ -86,6 +120,7 @@ These are investigations and experiments, not all polished or completed projects
 - **KDE Frameworks development:** asynchronous programming, job and worker lifecycles, Qt testing, and maintaining responsive GUI applications.
 - **Java:** continuing to learn the language for a Minecraft-related project and broader JVM development.
 - **Algorithms and competitive programming:** strengthening fundamentals while exploring the ZIO / ZCO / INOI pathway.
+- **Android systems development:** ROM integration, recovery device trees, firmware analysis, and testing on physical hardware.
 - **Linux systems development:** improving my understanding of boot flows, filesystems, hardware interfaces, packaging, and safe system-level operations.
 
 I'm still early in parts of this journey. I'd rather show the work, the decisions, the failed attempts, and what I learned than pretend to be an expert in everything I touch.
@@ -94,7 +129,7 @@ I'm still early in parts of this journey. I'd rather show the work, the decision
 
 I enjoy the full loop: **question → hypothesis → experiment → failure → diagnosis → improvement**. I care about reproducibility, practical constraints, and whether a tool helps an actual person—not just whether the idea sounds impressive. I also try to be explicit about what is experimental, what is validated, and what has actually shipped.
 
-If you're interested in Linux, KDE, open source, systems programming, Minecraft infrastructure, or unusual hardware experiments, feel free to explore the repositories or connect with me on [GitHub](https://github.com/Prakhar-Khokhar).
+If you're interested in Linux, KDE, Android systems, open source, systems programming, Minecraft infrastructure, or unusual hardware experiments, feel free to explore the repositories or connect with me on [GitHub](https://github.com/Prakhar-Khokhar).
 
 ---
 
